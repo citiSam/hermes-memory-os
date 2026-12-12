@@ -93,6 +93,56 @@ def rebuild_index() -> str:
         return f"INDEX ERROR: {e}"
 
 
+# ── Integrity seal: detect fact notes changed outside the approval path ──────
+import hashlib, json
+SEAL_FILE = HERMES_HOME / "fact_seal.json"
+_INJ = re.compile(
+    r"<!--.*?-->|</?\s*memory-context\s*>|\[/?\s*(?:SYSTEM|INST|OUT-OF-BAND)[^\]]*\]"
+    r"|^\s*(?:system|assistant)\s*(?:instruction|prompt|message)?\s*:"
+    r"|\b(?:ignore|disregard|forget)\s+(?:all\s+)?(?:previous|prior|above)\s+instructions?"
+    r"|\b(?:curl|wget)\b[^\n]*(?:https?://|\|\s*(?:ba|z)?sh)", re.S | re.I | re.M)
+VALID_PROV = {"user_stated", "agent_verified", "agent_inferred", "web_untrusted"}
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def seal_facts() -> int:
+    """Record current fact-note hashes as trusted. Run only after you reviewed them."""
+    seal = {str(p.relative_to(VAULT)): _sha(p) for p in sorted(FACTS_DIR.glob("*.md"))}
+    SEAL_FILE.write_text(json.dumps(seal, indent=1))
+    return len(seal)
+
+
+def integrity_scan() -> list[dict]:
+    """Flag fact notes that are unsealed/changed, contain injection patterns, or lack valid provenance."""
+    seal = json.loads(SEAL_FILE.read_text()) if SEAL_FILE.exists() else None
+    out = []
+    for path in sorted(FACTS_DIR.glob("*.md")):
+        rel = str(path.relative_to(VAULT))
+        text = path.read_text(encoding="utf-8", errors="replace")
+        why = []
+        if seal is None:
+            why.append("no seal file yet (run: sleep_cycle.py --seal after reviewing facts)")
+        elif rel not in seal:
+            why.append("NEW fact note not in seal")
+        elif seal[rel] != _sha(path):
+            why.append("CHANGED since sealed")
+        if _INJ.search(text):
+            why.append("contains injection-style text")
+        prov = parse_frontmatter(text).get("provenance", "")
+        if prov not in VALID_PROV:
+            why.append(f"missing/invalid provenance ({prov or 'none'})")
+        if why:
+            out.append({"path": rel, "why": why})
+    if seal:
+        for rel in seal:
+            if not (VAULT / rel).exists():
+                out.append({"path": rel, "why": ["DELETED since sealed"]})
+    return out
+
+
 # ── Step 2: fact note scan ────────────────────────────────────────────────────
 
 def scan_facts() -> dict:
@@ -162,6 +212,7 @@ def scan_facts() -> dict:
         "contradictions": contradictions,
         "stale":          stale,
         "all_active":     active,
+        "integrity":      integrity_scan(),
     }
 
 
@@ -174,7 +225,7 @@ def write_health_note(index_summary: str, scan: dict) -> Path:
     day_of_week = now.strftime("%A")
 
     # Decide overall status
-    has_issues = bool(scan["contradictions"] or scan["stale"])
+    has_issues = bool(scan["contradictions"] or scan["stale"] or scan["integrity"])
     status_icon = "⚠️" if has_issues else "✅"
     status_text = "needs review" if has_issues else "healthy"
 
@@ -233,6 +284,16 @@ def write_health_note(index_summary: str, scan: dict) -> Path:
     else:
         lines += [f"## Stale facts (>{STALE_DAYS} days)", "", "_None._", ""]
 
+    # Integrity section
+    if scan["integrity"]:
+        lines += ["## 🚨 Integrity flags (possible tampering or unreviewed edits)", "",
+                  "_Open each note. If you made/approved the change, run `python3 ~/.hermes/scripts/sleep_cycle.py --seal`. If not, treat as poisoning: revert it._", ""]
+        for i in scan["integrity"]:
+            lines.append(f"- `{i['path']}` — " + "; ".join(i["why"]))
+        lines.append("")
+    else:
+        lines += ["## Integrity", "", "_All fact notes match the seal._", ""]
+
     # Weekly summary (Monday only)
     if day_of_week == "Monday":
         lines += [
@@ -258,6 +319,9 @@ def write_health_note(index_summary: str, scan: dict) -> Path:
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main() -> None:
+    if "--seal" in sys.argv:
+        print(f"Sealed {seal_facts()} fact notes -> {SEAL_FILE}")
+        return
     print(f"=== AI Memory OS Sleep Cycle — {now_pkt().strftime('%Y-%m-%d %H:%M PKT')} ===")
 
     # 1. Rebuild index
@@ -270,7 +334,7 @@ def main() -> None:
     if not FACTS_DIR.exists():
         print(f"      WARN: facts dir not found: {FACTS_DIR}")
         scan = {"total": 0, "active": 0, "closed": 0,
-                "contradictions": {}, "stale": [], "all_active": []}
+                "contradictions": {}, "stale": [], "all_active": [], "integrity": []}
     else:
         scan = scan_facts()
         print(f"      {scan['total']} total, {scan['active']} active, "
@@ -289,7 +353,9 @@ def main() -> None:
     print(f"      {result2}")
 
     # Summary for Hermes inbox
-    n_flags = len(scan["contradictions"]) + len(scan["stale"])
+    n_flags = len(scan["contradictions"]) + len(scan["stale"]) + len(scan["integrity"])
+    for i in scan["integrity"]:
+        print(f"      INTEGRITY: {i['path']} — {'; '.join(i['why'])}")
     if n_flags:
         print(f"\n⚠️  {n_flags} item(s) need review — see {note_path.name}")
     else:

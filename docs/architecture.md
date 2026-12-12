@@ -191,3 +191,13 @@ MPBench 2026 [[1]](#ref-1) (external benchmark, stock Hermes):
 <a name="ref-12"></a>[12] SQLite FTS5 Documentation. → https://www.sqlite.org/fts5.html
 
 Full bibliography: [REFERENCES.md](../REFERENCES.md)
+
+
+## Integrity seal (vault-file tampering)
+
+The write gate only covers the built-in memory tool. File tools can edit vault notes directly, so fact notes are also protected by a checksum seal.
+
+- `python3 src/sleep_cycle.py --seal` records a SHA-256 of every fact note in `$HERMES_HOME/fact_seal.json` (outside the vault). Run it after you have reviewed your facts.
+- Each nightly cycle flags fact notes that are **new**, **changed**, or **deleted** since the seal, contain injection-style text, or lack a valid `provenance`.
+- Local test (n=4): forged fact note, edited fact, deleted fact all flagged; clean state reported healthy.
+- Limit: an agent with file-write access could also rewrite the seal file. The seal detects accidental or drive-by edits and makes tampering visible in the health note; it is not a cryptographic guarantee.
