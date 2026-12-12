@@ -14,7 +14,7 @@ if em: em.encode(["warmup"])
 by, fails, times = {}, [], []
 for it in data["answerable"]:
     t0 = time.perf_counter(); res, _ = m.timed_search(it["q"], top=5, mode=MODE); ms = (time.perf_counter()-t0)*1000; times.append(ms)
-    blob = " ".join(r["body"]+" "+r["path"] for r in res).lower()
+    blob = " ".join(r["heading"]+" "+r["body"]+" "+r["path"] for r in res).lower()
     ok = all(k.lower() in blob for k in it["must"])
     by.setdefault(it["type"], [0,0]); by[it["type"]][1] += 1; by[it["type"]][0] += ok
     if not ok: fails.append((it["id"], it["q"], it["must"], [r["path"].split("/")[-1] for r in res[:3]]))

@@ -219,6 +219,22 @@ def _windows(body: str, size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) ->
     return out
 
 
+def _split_frontmatter(text: str) -> tuple[str, str]:
+    """Return (frontmatter, body). Only a real YAML-style block counts: it must start on line 1,
+    start with a non-blank line, close with --- within 60 lines, and contain no markdown headings.
+    The old lazy regex treated a horizontal rule at the top as frontmatter and swallowed everything
+    up to the next '---' (1,741 chars of one note)."""
+    lines = text.split("\n")
+    if not lines or lines[0].strip() != "---" or len(lines) < 3 or not lines[1].strip():
+        return "", text
+    for i in range(1, min(len(lines), 61)):
+        if lines[i].strip() == "---":
+            return "\n".join(lines[1:i]).strip(), "\n".join(lines[i + 1:])
+        if lines[i].lstrip().startswith("#"):
+            return "", text
+    return "", text
+
+
 def chunk_file(path: Path) -> list[dict]:
     """Split one .md file into FTS5-ready chunks."""
     try:
@@ -237,7 +253,9 @@ def chunk_file(path: Path) -> list[dict]:
                         "heading": "(claim)", "body": claim})
 
     # Strip YAML frontmatter before splitting on headings
-    body_text = re.sub(r"^---\s*\n.*?\n---\s*\n", "", text, count=1, flags=re.DOTALL)
+    fm_text, body_text = _split_frontmatter(text)
+    if fm_text and ntype != "fact":   # fact notes already get a (claim) chunk; index metadata for all others
+        chunks.append({"path": rel, "note_type": ntype, "heading": "(metadata)", "body": fm_text[:800]})
 
     # Split at ## headings (level-2 is the standard Obsidian section level)
     parts = re.split(r"(?m)^(## .+)", body_text)

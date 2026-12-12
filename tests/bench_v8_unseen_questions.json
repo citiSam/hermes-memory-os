@@ -1,0 +1,248 @@
+{
+ "answerable": [
+  {
+   "id": "J01",
+   "type": "J",
+   "q": "What monthly price range is suggested for renting out an agent subscription to a business?",
+   "must": [
+    "$500"
+   ]
+  },
+  {
+   "id": "J02",
+   "type": "J",
+   "q": "How much per qualified lead is the example fee in the outcome-based pricing model?",
+   "must": [
+    "$5 per qualified lead"
+   ]
+  },
+  {
+   "id": "J03",
+   "type": "J",
+   "q": "What is the per-workflow price range for task-based agent pricing?",
+   "must": [
+    "$1"
+   ]
+  },
+  {
+   "id": "J04",
+   "type": "J",
+   "q": "Which file format is sold as the licensed recipe in the agent monetisation note?",
+   "must": [
+    "SKILL.md"
+   ]
+  },
+  {
+   "id": "J05",
+   "type": "J",
+   "q": "Which Dutch-sounding cycling title did the Velora founders launch their newsroom experiment on?",
+   "must": [
+    "Velora Cycling"
+   ]
+  },
+  {
+   "id": "J06",
+   "type": "J",
+   "q": "Who is the former Cyclingnews editor among the Velora founders?",
+   "must": [
+    "Peter Stuart"
+   ]
+  },
+  {
+   "id": "J07",
+   "type": "J",
+   "q": "What domain does the Velora platform live on?",
+   "must": [
+    "velora.build"
+   ]
+  },
+  {
+   "id": "J08",
+   "type": "J",
+   "q": "How many articles per month did the Velora cycling site publish?",
+   "must": [
+    "200+"
+   ]
+  },
+  {
+   "id": "J09",
+   "type": "J",
+   "q": "What does the free model guide say Mistral's free tier requires instead of a credit card?",
+   "must": [
+    "phone"
+   ]
+  },
+  {
+   "id": "J10",
+   "type": "J",
+   "q": "Which free model provider gives a single gateway that also does OCR and translation in the EU?",
+   "must": [
+    "Eden AI"
+   ]
+  },
+  {
+   "id": "J11",
+   "type": "J",
+   "q": "Which Hugging Face limitation is mentioned for the free inference API?",
+   "must": [
+    "cold-start"
+   ]
+  },
+  {
+   "id": "J12",
+   "type": "J",
+   "q": "Which Chinese provider offers a permanently free tier with Qwen and DeepSeek models?",
+   "must": [
+    "SiliconFlow"
+   ]
+  },
+  {
+   "id": "J13",
+   "type": "J",
+   "q": "How long did decomposing the Wolverhampton film take on the two-core laptop?",
+   "must": [
+    "610s"
+   ]
+  },
+  {
+   "id": "J14",
+   "type": "J",
+   "q": "What confidence did the video decomposition report for the code render verdict?",
+   "must": [
+    "0.80"
+   ]
+  },
+  {
+   "id": "J15",
+   "type": "J",
+   "q": "How big is the optional speech recognition model that rea-video can download?",
+   "must": [
+    "160MB"
+   ]
+  },
+  {
+   "id": "J16",
+   "type": "J",
+   "q": "Which three Google projects or accounts are listed for the cloud and API note?",
+   "must": [
+    "811631485801",
+    "178386081418"
+   ]
+  },
+  {
+   "id": "J17",
+   "type": "J",
+   "q": "Which search APIs are wired besides Tavily and Serper?",
+   "must": [
+    "SerpAPI"
+   ]
+  },
+  {
+   "id": "J18",
+   "type": "J",
+   "q": "Which provenance level does the Google cloud fact carry and why?",
+   "must": [
+    "agent_inferred"
+   ]
+  },
+  {
+   "id": "J19",
+   "type": "J",
+   "q": "What is the first prompt in the YouTube 90-day Claude list asking for?",
+   "must": [
+    "faceless channel niches"
+   ]
+  },
+  {
+   "id": "J20",
+   "type": "J",
+   "q": "Which prompt in that list turns analytics into next week's content plan?",
+   "must": [
+    "analyst"
+   ]
+  },
+  {
+   "id": "J21",
+   "type": "J",
+   "q": "How many thumbnail concepts does the thumbnail prompt ask for?",
+   "must": [
+    "5 thumbnail"
+   ]
+  },
+  {
+   "id": "J22",
+   "type": "J",
+   "q": "What is the Business Evaluation prompt's first listed expertise area?",
+   "must": [
+    "Venture Capital"
+   ]
+  },
+  {
+   "id": "J23",
+   "type": "J",
+   "q": "Which two companies does the Business Evaluation prompt assess?",
+   "must": [
+    "Kins.World",
+    "Clover"
+   ]
+  },
+  {
+   "id": "J24",
+   "type": "J",
+   "q": "What is the status of the Kins Clover prompt file in the scan?",
+   "must": [
+    "pending-review"
+   ]
+  },
+  {
+   "id": "J25",
+   "type": "J",
+   "q": "Which Reuters institute is cited about one-person newsrooms?",
+   "must": [
+    "Reuters Institute"
+   ]
+  },
+  {
+   "id": "J26",
+   "type": "J",
+   "q": "What does rea-video use for packaging text recognition?",
+   "must": [
+    "RapidOCR"
+   ]
+  },
+  {
+   "id": "J27",
+   "type": "J",
+   "q": "What preference makes rea-video reports come out in English?",
+   "must": [
+    "lang en"
+   ]
+  },
+  {
+   "id": "J28",
+   "type": "J",
+   "q": "Where do rea-video's memories live?",
+   "must": [
+    "~/.rea-video"
+   ]
+  },
+  {
+   "id": "J29",
+   "type": "J",
+   "q": "Which two audio separation models does rea-video fetch on demand?",
+   "must": [
+    "UVR",
+    "BandIt"
+   ]
+  },
+  {
+   "id": "J30",
+   "type": "J",
+   "q": "Which Pinterest-related output is mentioned in the per-task pricing example?",
+   "must": [
+    "Pinterest"
+   ]
+  }
+ ],
+ "unanswerable": []
+}
