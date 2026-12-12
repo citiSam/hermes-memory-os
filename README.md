@@ -176,7 +176,7 @@ L1  Core Memory      ← MEMORY.md · USER.md · always in prompt (lean)
 L0  Raw Sessions     ← full session logs, append-only, never modified
 ```
 
-**The Write Gate** sits between your sessions and L2. Every candidate fact waits there until you run `/memory pending` and decide. Web content is permanently locked out of `user_stated`. See [Architecture](docs/architecture-mermaid.md) for the full diagram.
+**The Write Gate** sits between your sessions and L2. Every candidate fact waits there until you run `/memory pending` and decide. Web content is permanently locked out of `user_stated`. See [Architecture](docs/architecture.md) for details.
 
 **Nightly sleep cycle** runs at 02:00, rebuilds the search index, checks for integrity issues (open superseded facts, stale confirmations), and writes a health note to your daily log. No LLM calls — purely mechanical and auditable.
 
@@ -222,7 +222,6 @@ Works on anything with Python. Tested on a 2017 Celeron laptop with no GPU. Appl
 | | |
 |---|---|
 | [Getting Started](docs/getting-started.md) | 7-step setup guide |
-| [Architecture](docs/architecture-mermaid.md) | Interactive diagram — the full data flow |
 | [Architecture (deep)](docs/architecture.md) | All benchmark numbers, design rationale |
 | [Why Not GraphRAG?](docs/why-not-graphrag.md) | Honest comparison vs Mem0, Zep, Hindsight |
 | [Cross-Platform](docs/cross-platform.md) | Linux, macOS, Windows, Android |
