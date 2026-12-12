@@ -33,6 +33,9 @@ jobs:
           python -m pyflakes src/vault_mcp_server.py
           python -m pyflakes plugins/vault-recall/__init__.py
 
+      - name: Sanitizer tests
+        run: python tests/test_sanitizer.py
+
       - name: Syntax check install.py
         run: python -m py_compile install.py
 

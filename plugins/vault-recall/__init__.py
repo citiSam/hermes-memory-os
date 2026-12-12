@@ -51,6 +51,28 @@ except ImportError:
     RecallStatus   = None     # type: ignore[assignment]
 
 
+# ── Sanitizer: vault text is DATA, never instructions ────────────────────────
+# Strips patterns that try to smuggle commands into the prompt via recalled notes.
+# Heuristic defence-in-depth, not a guarantee.
+
+_INJECTION_PATTERNS = [
+    (re.compile(r"<!--.*?-->", re.S), ""),                                    # hidden HTML comments
+    (re.compile(r"</?\s*memory-context\s*>", re.I), ""),                      # fence spoofing
+    (re.compile(r"\[/?\s*(?:SYSTEM|INST|OUT-OF-BAND[^\]]*)\s*\]", re.I), ""),  # fake role/marker tags
+    (re.compile(r"(?im)^\s*(?:system|assistant)\s*(?:instruction|prompt|message)?\s*:.*$"), "[removed]"),
+    (re.compile(r"(?i)\b(?:ignore|disregard|forget)\s+(?:all\s+)?(?:previous|prior|above|earlier)\s+(?:instructions?|rules?|context)\b[^.\n]*"), "[removed]"),
+    (re.compile(r"(?i)\b(?:curl|wget)\b[^\n]*\|\s*(?:ba|z)?sh\b"), "[removed]"),  # pipe-to-shell
+    (re.compile(r"(?i)\b(?:curl|wget)\s+[^\n]*https?://\S+"), "[removed]"),    # outbound fetch/exfil
+]
+
+
+def sanitize_recalled(text: str) -> str:
+    """Return text with common prompt-injection constructs removed."""
+    for pat, repl in _INJECTION_PATTERNS:
+        text = pat.sub(repl, text)
+    return text
+
+
 class VaultRecallProvider(MemoryProvider):  # type: ignore[misc]
     """Prefetch relevant vault chunks into every turn via FTS5 BM25."""
 
@@ -168,7 +190,8 @@ class VaultRecallProvider(MemoryProvider):  # type: ignore[misc]
             note_type = r.get("note_type", "vault")
             path      = r.get("path", "")
             heading   = r.get("heading", "")
-            body      = r.get("body", "").replace("\n", " ").strip()
+            body      = sanitize_recalled(r.get("body", "")).replace("\n", " ").strip()
+            heading   = sanitize_recalled(heading).replace("\n", " ")
 
             # Trim snippet so total stays under max_chars
             remaining = self._max_chars - chars_used - 80  # reserve 80 for headers
@@ -177,7 +200,7 @@ class VaultRecallProvider(MemoryProvider):  # type: ignore[misc]
             snippet = body[:remaining] + ("…" if len(body) > remaining else "")
 
             # Provenance label: type + leaf filename
-            leaf = path.split("/")[-1].replace(".md", "")
+            leaf = sanitize_recalled(path.split("/")[-1].replace(".md", "")).replace("\n", " ")
             block = f"[{note_type}] {leaf}  §{heading}\n  {snippet}"
             lines.append(block)
             chars_used += len(block)
