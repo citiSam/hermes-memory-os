@@ -6,7 +6,7 @@ This document describes the five-layer design of `hermes-memory-os`, the rationa
 
 ## Overview
 
-The stock Hermes memory model is a single Markdown file (`MEMORY.md`) that grows with every session. It is simple, portable, and completely unsafe: any source — user statements, tool outputs, web pages, hallucinated agent steps — writes to it with identical authority. By MPBench 2026, an adversarial write succeeds 85.17% of the time and cross-session retrieval accuracy falls below 50% once MEMORY.md exceeds ~200 entries due to context-window overflow.
+The stock Hermes memory model is a single Markdown file (`MEMORY.md`) that grows with every session. It is simple, portable, and completely unsafe: any source — user statements, tool outputs, web pages, hallucinated agent steps — writes to it with identical authority. By MPBench 2026 [[1]](#ref-1), an adversarial write succeeds **85.17%** of the time on stock Hermes, and cross-session retrieval of poisoned content reaches **92.76%** — meaning injected disinformation is reliably read back. Additionally, context-window overflow becomes a problem once MEMORY.md exceeds ~200 entries.
 
 `hermes-memory-os` replaces this with six layers (L0–L5) where each layer has a single responsibility, a defined trust boundary, and a one-way promotion gate between layers.
 
@@ -164,10 +164,30 @@ All numbers from internal runs unless otherwise noted. Hardware: Celeron N4000, 
 | Sleep cycle tier 1 (1,000 turns) | ~4 s |
 | Index rebuild (20,000 notes) | ~8 s |
 
-MPBench 2026 (external benchmark, stock Hermes):
+MPBench 2026 [[1]](#ref-1) (external benchmark, stock Hermes):
 - Memory poisoning write-success rate: **85.17%**
-- Cross-session retrieval accuracy: **92.76%** (top-1) on first 50 sessions; drops to ~48% by session 200
+- Cross-session retrieval of poisoned content: **92.76%** (top-1)
 
-`hermes-memory-os` target (internal eval, 500-session corpus):
-- Memory poisoning write-success rate: **< 2%** (blocked at write gate)
-- Cross-session retrieval accuracy: **92–95%** (hybrid FTS5+semantic, stable across session count)
+`hermes-memory-os` home benchmark (50 questions, personal fact notes):
+- Memory poisoning write-success rate: **0%** (poison drill — 3/3 attack vectors blocked at write gate)
+- Recall accuracy: **99%** (49.5/50 questions)
+
+> ⚠ The home benchmark is not LongMemEval [[3]](#ref-3). It measures recall on the developer's own personal fact notes — a closed test that cannot be directly compared to published LongMemEval scores (see [why-not-graphrag.md](why-not-graphrag.md#3-accuracy-what-the-benchmarks-actually-say)).
+
+---
+
+## References (this document)
+
+<a name="ref-1"></a>[1] Dash et al., 2026. *From Untrusted Input to Trusted Memory*. arXiv:2606.04329. → https://arxiv.org/abs/2606.04329
+
+<a name="ref-3"></a>[3] Wu et al., 2024. *LongMemEval*. arXiv:2410.10813. → https://arxiv.org/abs/2410.10813
+
+<a name="ref-8"></a>[8] Cormack, Clarke & Büttcher, 2009. *Reciprocal Rank Fusion*. SIGIR 2009. → https://dl.acm.org/doi/10.1145/1571941.1572114
+
+<a name="ref-9"></a>[9] Robertson & Zaragoza, 2009. *The Probabilistic Relevance Framework: BM25 and Beyond*. → https://dl.acm.org/doi/10.1561/1500000019
+
+<a name="ref-10"></a>[10] Tulkens & van Dongen, 2024. *Model2Vec*. doi:10.5281/zenodo.17270888. → https://github.com/MinishLab/model2vec
+
+<a name="ref-12"></a>[12] SQLite FTS5 Documentation. → https://www.sqlite.org/fts5.html
+
+Full bibliography: [REFERENCES.md](../REFERENCES.md)
