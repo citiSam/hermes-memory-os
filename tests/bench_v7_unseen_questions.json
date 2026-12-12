@@ -1,0 +1,248 @@
+{
+ "answerable": [
+  {
+   "id": "I01",
+   "type": "I",
+   "q": "What minimum down payment do FHA loans allow on a 2-to-4 unit property if you live in one unit?",
+   "must": [
+    "3.5%"
+   ]
+  },
+  {
+   "id": "I02",
+   "type": "I",
+   "q": "Over how many years can a rental building be depreciated for tax purposes?",
+   "must": [
+    "27.5"
+   ]
+  },
+  {
+   "id": "I03",
+   "type": "I",
+   "q": "What is the name of the strategy of living in one unit and renting the others?",
+   "must": [
+    "House Hacking"
+   ]
+  },
+  {
+   "id": "I04",
+   "type": "I",
+   "q": "Who is recognized by Guinness as the top individual agent by sales volume?",
+   "must": [
+    "Caballero"
+   ]
+  },
+  {
+   "id": "I05",
+   "type": "I",
+   "q": "Which broker built his firm around the idea that media drives brokerage?",
+   "must": [
+    "Serhant"
+   ]
+  },
+  {
+   "id": "I06",
+   "type": "I",
+   "q": "Which two plastic families are discussed as sources for premium prayer beads?",
+   "must": [
+    "Bakelite",
+    "Catalin"
+   ]
+  },
+  {
+   "id": "I07",
+   "type": "I",
+   "q": "Which tool is used for the AI-versus-AI darts comparison scripts?",
+   "must": [
+    "Arena"
+   ]
+  },
+  {
+   "id": "I08",
+   "type": "I",
+   "q": "Which text-to-image model does the Cloudflare plugin default to?",
+   "must": [
+    "flux-1-schnell"
+   ]
+  },
+  {
+   "id": "I09",
+   "type": "I",
+   "q": "What error code appears when the daily free neuron allowance is exceeded?",
+   "must": [
+    "3036"
+   ]
+  },
+  {
+   "id": "I10",
+   "type": "I",
+   "q": "At what hour does the free Cloudflare quota reset?",
+   "must": [
+    "00:00 UTC"
+   ]
+  },
+  {
+   "id": "I11",
+   "type": "I",
+   "q": "How many neurons does one four-step image from the default model cost?",
+   "must": [
+    "172.80"
+   ]
+  },
+  {
+   "id": "I12",
+   "type": "I",
+   "q": "What is the overage price per thousand neurons on the paid plan?",
+   "must": [
+    "$0.011"
+   ]
+  },
+  {
+   "id": "I13",
+   "type": "I",
+   "q": "Which embedding model is nearly free at this scale?",
+   "must": [
+    "embeddinggemma"
+   ]
+  },
+  {
+   "id": "I14",
+   "type": "I",
+   "q": "How many models does the Cloudflare free pool cover in total?",
+   "must": [
+    "76"
+   ]
+  },
+  {
+   "id": "I15",
+   "type": "I",
+   "q": "How many tools does the community Gemini notebook MCP server expose in Hermes?",
+   "must": [
+    "55 tools"
+   ]
+  },
+  {
+   "id": "I16",
+   "type": "I",
+   "q": "What is the closing step of the notebook-to-video loop called?",
+   "must": [
+    "L4"
+   ]
+  },
+  {
+   "id": "I17",
+   "type": "I",
+   "q": "Which command is forbidden when working with notebook chats?",
+   "must": [
+    "nlm chat start"
+   ]
+  },
+  {
+   "id": "I18",
+   "type": "I",
+   "q": "Which command checks login health and usage windows?",
+   "must": [
+    "nlm login --check"
+   ]
+  },
+  {
+   "id": "I19",
+   "type": "I",
+   "q": "Which script customizes slide decks and which library does it need?",
+   "must": [
+    "pptx_customize",
+    "python-pptx"
+   ]
+  },
+  {
+   "id": "I20",
+   "type": "I",
+   "q": "What score did Gemini give the Barts Darts channel overall?",
+   "must": [
+    "42/100"
+   ]
+  },
+  {
+   "id": "I21",
+   "type": "I",
+   "q": "What colour is the channel's neon brand green?",
+   "must": [
+    "#CCFF00"
+   ]
+  },
+  {
+   "id": "I22",
+   "type": "I",
+   "q": "What was the total view count over the last 90 days for the darts channel?",
+   "must": [
+    "1.4K"
+   ]
+  },
+  {
+   "id": "I23",
+   "type": "I",
+   "q": "Which misspelled place name did the plan find in AI captions?",
+   "must": [
+    "Frimley Green"
+   ]
+  },
+  {
+   "id": "I24",
+   "type": "I",
+   "q": "What visible third-party mark gets Shorts suppressed according to the plan?",
+   "must": [
+    "TikTok watermarks"
+   ]
+  },
+  {
+   "id": "I25",
+   "type": "I",
+   "q": "Which Groq model replaced the retired small llama instant model?",
+   "must": [
+    "gpt-oss-20b"
+   ]
+  },
+  {
+   "id": "I26",
+   "type": "I",
+   "q": "What was the average latency of the fastest Groq key?",
+   "must": [
+    "394"
+   ]
+  },
+  {
+   "id": "I27",
+   "type": "I",
+   "q": "What format are the newer Google AI Studio keys in?",
+   "must": [
+    "AQ.Ab8"
+   ]
+  },
+  {
+   "id": "I28",
+   "type": "I",
+   "q": "Which Google image model returns quota zero until the next day?",
+   "must": [
+    "gemini-3.1-flash-image"
+   ]
+  },
+  {
+   "id": "I29",
+   "type": "I",
+   "q": "Which Groq speech model is available for transcription?",
+   "must": [
+    "whisper-large-v3-turbo"
+   ]
+  },
+  {
+   "id": "I30",
+   "type": "I",
+   "q": "Which Groq text-to-speech voices cover English and which other language?",
+   "must": [
+    "Orpheus",
+    "Arabic"
+   ]
+  }
+ ],
+ "unanswerable": []
+}

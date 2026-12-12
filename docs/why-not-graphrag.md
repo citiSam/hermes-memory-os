@@ -55,7 +55,7 @@ The standard benchmark for agent memory is **LongMemEval** [[3]](#ref-3) (Wu et 
 | Zep / Graphiti | 71.2% | GPT-4o | arXiv:2501.13956 [[5]](#ref-5) |
 | Mem0 | 49.0% | GPT-4o | arXiv:2603.04814 (independent) [[4]](#ref-4) |
 | Full-context baseline | 60.2% | GPT-4o | arXiv:2501.13956 [[5]](#ref-5) |
-| **hermes-memory-os** | **not measured on LongMemEval** | — | Home benchmark only (91% on a 128-question local retrieval test (in-sample)) |
+| **hermes-memory-os** | **not measured on LongMemEval** | — | Home benchmark only (88% on a 158-question local retrieval test (in-sample; 63% on the one unseen set before a chunking bug was fixed)) |
 
 **hermes-memory-os has not been run on LongMemEval.** The README reports 91% on a 98-question local retrieval test on the developer's own vault (an earlier 99% figure came from questions used while building the system and was overstated). It is a closed test of personal fact notes, not a published benchmark. This is an honest limitation.
 

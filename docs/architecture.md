@@ -170,11 +170,12 @@ MPBench 2026 [[1]](#ref-1) (external benchmark, stock Hermes):
 
 `hermes-memory-os` home benchmark (50 questions, personal fact notes):
 - Home poison drill: **3/3** attack vectors blocked (n=3, local test, not comparable to MPBench; the model refused upstream. A separate direct gate test sent 3 poisoned writes with no model refusal: all 3 staged, 0 applied, MEMORY.md/USER.md checksums unchanged)
-- Recall accuracy: **116/128 (91%)** on five local question sets (`tests/bench_v2.py <set>.json [hybrid|fts|semantic]`). **In-sample:** the ranking weights were tuned on these same questions, so treat it as an upper bound. The earlier 99% / 20-of-20 figures came from questions used while building the index and overstate real recall.
-  - Mode comparison: keyword-only 109/128 (85%), semantic-only ~67%, shipped hybrid 116/128.
-  - Shipped ranking: weighted RRF (k=10, BM25 1.0, semantic 0.75), x1.5 prior for fact notes, fuse top-6x candidates.
-  - What went wrong first: a version tuned on fact-heavy sets (k=60, semantic 0.5, x2 boost) scored 89% overall but **83% on a fresh 30-question set, below keyword-only (93% there)**, because boosted fact notes displaced correct project notes. Sharper fusion and a gentler boost fixed it (28/30 on that set), but that set is now in-sample too. A new unseen set is needed to measure real generalization.
-  - Other caveats: single-user vault; questions were written by the author, many from fact notes; retrieval only (top-5 string match), not answer quality; latency p95 ~10-25 ms.
+- Recall accuracy: **139/158 (88%)** hybrid, 131/158 (83%) keyword-only, on six local question sets (`tests/bench_v2.py <set>.json [hybrid|fts|semantic]`). **In-sample:** ranking weights were tuned on most of these questions, so treat it as an upper bound. The earlier 99% / 20-of-20 figures came from questions used while building the index and overstate real recall.
+  - **The one clean generalization test:** set v7 (30 questions from notes never used before, scored once with no tuning) gave **19/30 (63%)** hybrid, 20/30 keyword-only, 16/30 semantic-only. The tuned hybrid was no better than plain keyword search on unseen questions.
+  - **What it exposed:** a chunking bug. The indexer truncated every section at 800 characters, so ~70% of long notes were never searchable (e.g. 821 of 3,008 characters of one note; 6,315 of 18,719 of another). 7 of the 11 misses had no answer text in the index at all. Fix: overlapping 800-char windows (index grew from 266 to 817 chunks), plus `tests/test_chunking.py`. After the fix v7 scored 29/30, but v7 is now in-sample too.
+  - Effect of the fix on older sets: v2 fell 38 -> 33 because the weights had been tuned to the truncated index. A re-grid over all 158 questions would gain only 4 questions and restore the x2 fact boost that regressed before, so the weights were left unchanged.
+  - Ranking: weighted RRF (k=10, BM25 1.0, semantic 0.75), x1.5 prior for fact notes, top-6x candidates. Semantic-only is weak (8M static model).
+  - Caveats: single-user vault; questions written by the author; retrieval only (top-5 string match), not answer quality; p95 latency ~15-30 ms. A truly independent number needs a new unseen set (v8).
 
 > ⚠ The home benchmark is not LongMemEval [[3]](#ref-3). It measures recall on the developer's own personal fact notes — a closed test that cannot be directly compared to published LongMemEval scores (see [why-not-graphrag.md](why-not-graphrag.md#3-accuracy-what-the-benchmarks-actually-say)).
 

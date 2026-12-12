@@ -193,6 +193,32 @@ def extract_frontmatter_claim(text: str) -> str | None:
     return cm.group(1).strip('"').strip() if cm else None
 
 
+CHUNK_SIZE = 800      # characters per window
+CHUNK_OVERLAP = 120   # carry-over so an answer on a boundary is still found
+
+
+def _windows(body: str, size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[str]:
+    """Split a section into overlapping windows, preferring paragraph/line/sentence breaks.
+    Previously long sections were truncated at 800 chars, silently dropping ~70% of long notes."""
+    body = body.strip()
+    if len(body) <= size:
+        return [body] if body else []
+    out, start = [], 0
+    while start < len(body):
+        end = min(start + size, len(body))
+        if end < len(body):
+            cut = max(body.rfind("\n\n", start, end), body.rfind("\n", start, end), body.rfind(". ", start, end))
+            if cut > start + size // 2:
+                end = cut + 1
+        piece = body[start:end].strip()
+        if piece:
+            out.append(piece)
+        if end >= len(body):
+            break
+        start = max(end - overlap, start + 1)
+    return out
+
+
 def chunk_file(path: Path) -> list[dict]:
     """Split one .md file into FTS5-ready chunks."""
     try:
@@ -222,21 +248,22 @@ def chunk_file(path: Path) -> list[dict]:
 
     for part in parts:
         if part.startswith("## "):
-            if cur_body.strip():
-                chunks.append({"path": rel, "note_type": ntype,
-                                "heading": cur_heading,
-                                "body": cur_body.strip()[:800]})
+            _emit(chunks, rel, ntype, cur_heading, cur_body)
             cur_heading = part.strip()
             cur_body    = ""
         else:
             cur_body += part
 
-    if cur_body.strip():
-        chunks.append({"path": rel, "note_type": ntype,
-                        "heading": cur_heading,
-                        "body": cur_body.strip()[:800]})
+    _emit(chunks, rel, ntype, cur_heading, cur_body)
 
     return chunks
+
+
+def _emit(chunks: list, rel: str, ntype: str, heading: str, body: str) -> None:
+    parts = _windows(body)
+    for n, piece in enumerate(parts, 1):
+        h = heading if n == 1 else f"{heading} (part {n})"   # unique key per window
+        chunks.append({"path": rel, "note_type": ntype, "heading": h, "body": piece})
 
 
 # ── Build ────────────────────────────────────────────────────────────────────
