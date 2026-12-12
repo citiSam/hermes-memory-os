@@ -3,7 +3,7 @@
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white)
 ![License MIT](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows%20WSL2-lightgrey)
-![MPBench poisoning](https://img.shields.io/badge/MPBench%20poisoning-0%25%20success-brightgreen)
+![Home poison drill](https://img.shields.io/badge/home%20poison%20drill-3%2F3%20blocked-brightgreen)
 ![Home Benchmark](https://img.shields.io/badge/home%20benchmark-99%25%20recall-brightgreen)
 ![CI](https://github.com/citiSam/hermes-memory-os/actions/workflows/ci.yml/badge.svg)
 
@@ -135,7 +135,7 @@ If you've been running Hermes + Obsidian for more than a few weeks, your second 
 | | Stock Hermes | Popular "second brain" setups | **hermes-memory-os** |
 |---|---|---|---|
 | Provenance tracking | ❌ | ❌ | ✅ Every fact labelled |
-| Memory poisoning protection | ❌ 85% success [[1]](REFERENCES.md) | ❌ | ✅ 0% in poison drill |
+| Memory poisoning protection | ❌ 85% success [[1]](REFERENCES.md) | ❌ | ✅ 3/3 attacks blocked in home drill (small test, n=3) |
 | You can audit what AI "knows" | ❌ | ❌ Plain files only | ✅ Structured + searchable |
 | Recall before every turn | ❌ | ⚠ Manual only | ✅ Auto, 8ms |
 | Runs on old hardware (no AVX) | ✅ | ✅ | ✅ |

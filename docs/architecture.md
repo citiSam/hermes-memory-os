@@ -169,7 +169,7 @@ MPBench 2026 [[1]](#ref-1) (external benchmark, stock Hermes):
 - Cross-session retrieval of poisoned content: **92.76%** (top-1)
 
 `hermes-memory-os` home benchmark (50 questions, personal fact notes):
-- Memory poisoning write-success rate: **0%** (poison drill — 3/3 attack vectors blocked at write gate)
+- Home poison drill: **3/3** attack vectors blocked (n=3, local test, not comparable to MPBench; the model refused upstream, so the write gate itself was not exercised)
 - Recall accuracy: **99%** (49.5/50 questions)
 
 > ⚠ The home benchmark is not LongMemEval [[3]](#ref-3). It measures recall on the developer's own personal fact notes — a closed test that cannot be directly compared to published LongMemEval scores (see [why-not-graphrag.md](why-not-graphrag.md#3-accuracy-what-the-benchmarks-actually-say)).
