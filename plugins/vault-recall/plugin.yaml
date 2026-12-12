@@ -1,0 +1,6 @@
+name: vault-recall
+version: "1.0.0"
+description: >-
+  Local FTS5/BM25 recall over the Obsidian vault — injects top-k fact notes,
+  daily logs, and project notes before each turn. No network. AI Memory OS P5.
+author: Hermes Agent (AI Memory OS project)
