@@ -1,0 +1,375 @@
+{
+ "answerable": [
+  {
+   "id": "A01",
+   "type": "A",
+   "q": "Which text-to-speech voice does the user like, and which did he dislike?",
+   "must": [
+    "ChristopherNeural",
+    "Aura"
+   ]
+  },
+  {
+   "id": "A02",
+   "type": "A",
+   "q": "How many processor cores does the laptop have?",
+   "must": [
+    "2 cores"
+   ]
+  },
+  {
+   "id": "A03",
+   "type": "A",
+   "q": "Does the processor support AVX instructions?",
+   "must": [
+    "no AVX"
+   ]
+  },
+  {
+   "id": "A04",
+   "type": "A",
+   "q": "What operating system runs on the laptop?",
+   "must": [
+    "Linux Mint"
+   ]
+  },
+  {
+   "id": "A05",
+   "type": "A",
+   "q": "How much swap space is configured?",
+   "must": [
+    "2G"
+   ]
+  },
+  {
+   "id": "A06",
+   "type": "A",
+   "q": "What happens when the laptop lid is closed?",
+   "must": [
+    "suspend"
+   ]
+  },
+  {
+   "id": "A07",
+   "type": "A",
+   "q": "Is the fingerprint reader usable on Linux here?",
+   "must": [
+    "fprintd",
+    "unsupported"
+   ]
+  },
+  {
+   "id": "A08",
+   "type": "A",
+   "q": "Which web browser does the agent drive?",
+   "must": [
+    "firefox"
+   ]
+  },
+  {
+   "id": "A09",
+   "type": "A",
+   "q": "How do I launch the animation program Synfig?",
+   "must": [
+    "flatpak run"
+   ]
+  },
+  {
+   "id": "A10",
+   "type": "A",
+   "q": "What image model does the Cloudflare plugin use?",
+   "must": [
+    "flux-1-schnell"
+   ]
+  },
+  {
+   "id": "A11",
+   "type": "A",
+   "q": "How many free neurons per day does the Cloudflare pool give?",
+   "must": [
+    "10k"
+   ]
+  },
+  {
+   "id": "A12",
+   "type": "A",
+   "q": "Which Google service do Veo and Imagen require instead of plain API keys?",
+   "must": [
+    "Vertex"
+   ]
+  },
+  {
+   "id": "A13",
+   "type": "A",
+   "q": "What is the maximum number of sources to keep in one Gemini notebook?",
+   "must": [
+    "48"
+   ]
+  },
+  {
+   "id": "A14",
+   "type": "A",
+   "q": "What time does the daily notebook sync cron fire?",
+   "must": [
+    "09:00"
+   ]
+  },
+  {
+   "id": "A15",
+   "type": "A",
+   "q": "Where does the user keep the search database file?",
+   "must": [
+    "vault_index.db"
+   ]
+  },
+  {
+   "id": "A16",
+   "type": "A",
+   "q": "How is the vault backed up?",
+   "must": [
+    "obsidian-vault"
+   ]
+  },
+  {
+   "id": "A17",
+   "type": "A",
+   "q": "Which filesystem is the vault on?",
+   "must": [
+    "NTFS"
+   ]
+  },
+  {
+   "id": "A18",
+   "type": "A",
+   "q": "Where are old copies of the memory files kept from before the safety change?",
+   "must": [
+    "memory-2026-12-12"
+   ]
+  },
+  {
+   "id": "A19",
+   "type": "A",
+   "q": "Which downloader version fixed the YouTube 400 errors?",
+   "must": [
+    "2026.12.06"
+   ]
+  },
+  {
+   "id": "B20",
+   "type": "B",
+   "q": "Why must the search index live on the ext4 disk and not in the vault, and what disk is the vault on?",
+   "must": [
+    "ext4",
+    "NTFS"
+   ]
+  },
+  {
+   "id": "B21",
+   "type": "B",
+   "q": "Given the CPU lacks AVX, which search approach was chosen over graph databases?",
+   "must": [
+    "FTS5",
+    "no AVX"
+   ]
+  },
+  {
+   "id": "B22",
+   "type": "B",
+   "q": "Which voice engine runs faster than realtime here and is that the voice the user approved?",
+   "must": [
+    "19x",
+    "ChristopherNeural"
+   ]
+  },
+  {
+   "id": "B23",
+   "type": "B",
+   "q": "What protects memory from poisoning and why was it turned on?",
+   "must": [
+    "write_approval",
+    "85%"
+   ]
+  },
+  {
+   "id": "B24",
+   "type": "B",
+   "q": "Which video analysis resolution avoids the foreground time cap, and which tool needs that?",
+   "must": [
+    "720p",
+    "rea-video"
+   ]
+  },
+  {
+   "id": "B25",
+   "type": "B",
+   "q": "What are the active local creative projects and which one must not be posted yet?",
+   "must": [
+    "styleclone",
+    "cartoon-studio"
+   ]
+  },
+  {
+   "id": "B26",
+   "type": "B",
+   "q": "Which MCP servers exist for Inkscape and notebooks?",
+   "must": [
+    "inkscape_mcp",
+    "nlm"
+   ]
+  },
+  {
+   "id": "B27",
+   "type": "B",
+   "q": "Which free API keys are valid but have no balance, and where are secrets kept?",
+   "must": [
+    "balance",
+    "env file"
+   ]
+  },
+  {
+   "id": "C28",
+   "type": "C",
+   "q": "What is the current lid-close behavior, given an older note claimed something else?",
+   "must": [
+    "suspend"
+   ]
+  },
+  {
+   "id": "C29",
+   "type": "C",
+   "q": "Which Inkscape version is current, given an older note said it was older?",
+   "must": [
+    "1.4.4"
+   ]
+  },
+  {
+   "id": "C30",
+   "type": "C",
+   "q": "What browser path is current for Hermes, replacing the earlier Chromium note?",
+   "must": [
+    "/usr/bin/firefox"
+   ]
+  },
+  {
+   "id": "C31",
+   "type": "C",
+   "q": "Is the memory approval gate on or off right now?",
+   "must": [
+    "ON"
+   ]
+  },
+  {
+   "id": "C32",
+   "type": "C",
+   "q": "What is the default model provider the user prefers?",
+   "must": [
+    "OpenRouter"
+   ]
+  },
+  {
+   "id": "C33",
+   "type": "C",
+   "q": "Which Hermes memory provider is active?",
+   "must": [
+    "vault-recall"
+   ]
+  },
+  {
+   "id": "D34",
+   "type": "D",
+   "q": "What stops bad web content from being written into the assistant's long-term notes?",
+   "must": [
+    "write_approval"
+   ]
+  },
+  {
+   "id": "D35",
+   "type": "D",
+   "q": "Which speech synthesizer sounded too fast and hard to understand to the user?",
+   "must": [
+    "Aura"
+   ]
+  },
+  {
+   "id": "D36",
+   "type": "D",
+   "q": "What's the machine's memory capacity?",
+   "must": [
+    "20 GB"
+   ]
+  },
+  {
+   "id": "D37",
+   "type": "D",
+   "q": "What kind of imagery does the user's calm YouTube channel use?",
+   "must": [
+    "pastel"
+   ]
+  },
+  {
+   "id": "D38",
+   "type": "D",
+   "q": "Which tools were reported missing like Blender or GIMP?",
+   "must": [
+    "Blender"
+   ]
+  },
+  {
+   "id": "D39",
+   "type": "D",
+   "q": "What node and ffmpeg versions are bundled versus the system ones?",
+   "must": [
+    "node 26",
+    "ffmpeg 9"
+   ]
+  },
+  {
+   "id": "D40",
+   "type": "D",
+   "q": "Which cron checks the memory's health overnight?",
+   "must": [
+    "sleep"
+   ]
+  },
+  {
+   "id": "D41",
+   "type": "D",
+   "q": "What nightly time is the memory maintenance job scheduled?",
+   "must": [
+    "02:00"
+   ]
+  },
+  {
+   "id": "D42",
+   "type": "D",
+   "q": "Which cutout-animation project uses vtracer?",
+   "must": [
+    "cartoon-studio"
+   ]
+  },
+  {
+   "id": "D43",
+   "type": "D",
+   "q": "What did the user decline to use for the Texas short?",
+   "must": [
+    "Remotion"
+   ]
+  },
+  {
+   "id": "D44",
+   "type": "D",
+   "q": "Which AI design platform's generation should be avoided due to credit use?",
+   "must": [
+    "Canva"
+   ]
+  }
+ ],
+ "unanswerable": [
+  "What is the user's blood type?",
+  "Which employer does the user work for?",
+  "What phone model does the user own?",
+  "What was last month's revenue for the darts YouTube channel?",
+  "What is the Wi-Fi password at home?",
+  "Which dual-boot Windows version is installed?"
+ ]
+}

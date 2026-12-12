@@ -148,6 +148,19 @@ def cosine_search(query: str, top: int = 10,
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
 
+def _excluded(f: Path) -> bool:
+    """Test artifacts are not memories: they quote questions/answers and pollute recall.
+    Excluded: frontmatter `type: benchmark` or `index: false`; filenames benchmark-* / poison-drill-*."""
+    name = f.name.lower()
+    if name.startswith(("benchmark-", "poison-drill")):
+        return True
+    try:
+        head = f.read_text(encoding="utf-8", errors="ignore")[:600].lower()
+    except OSError:
+        return False
+    return bool(re.search(r"^type:\s*benchmark\s*$|^index:\s*false\s*$", head, re.M))
+
+
 def classify(rel_path: str) -> str:
     # rel_path has no leading slash — use startswith for top-level dirs
     p = rel_path.lower().replace("\\", "/")
@@ -233,7 +246,7 @@ def build_index(full: bool = False) -> None:
     cur.execute("SELECT path, mtime FROM file_mtime")
     known = {r[0]: r[1] for r in cur.fetchall()}
 
-    md_files = sorted(VAULT.rglob("*.md"))
+    md_files = [f for f in sorted(VAULT.rglob("*.md")) if not _excluded(f)]
     added = updated = skipped = 0
     t0 = time.perf_counter()
 
