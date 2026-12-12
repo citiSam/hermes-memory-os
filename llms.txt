@@ -62,7 +62,7 @@ This project addresses it with:
 
 ## Benchmarks
 
-- Retrieval benchmark (tests/bench_v2.py, top-5 must contain the answer text, local single-user vault): cleanest figures are two unseen 30-question sets scored once with no tuning: 63% (exposed a chunker bug that dropped ~70% of long notes) then, after that fix, 87% / 26 of 30 (95% CI about 70-95%; also exposed a frontmatter-stripping bug). All 188 questions in 7 sets, now in-sample: 168/188 (89%) hybrid, 157/188 (84%) keyword-only. Single-user vault, retrieval only, not comparable to LongMemEval. An earlier 20-query benchmark scored 100% and overstates real recall.
+- Retrieval benchmark (tests/bench_v2.py, top-5 must contain the answer text, local single-user vault): cleanest figures are three unseen 30-question sets, each scored once with no tuning: 63% (exposed a chunker bug that dropped ~70% of long notes), 87% (exposed a frontmatter-stripping bug), then 90% / 27 of 30 (95% CI about 74-97%; no new bug, all misses were ranking). Keyword-only scored 87% and semantic-only 70% on the latest set. Single-user vault, retrieval only, not comparable to LongMemEval. An earlier 20-query benchmark scored 100% and overstates real recall.
 - FTS5-only query latency: p95 1.7ms on 280 chunks
 - Hybrid (FTS5+semantic) query latency: p95 8.0ms
 - Note: home benchmark ≠ LongMemEval — see REFERENCES.md note [14] for comparability warning

@@ -1,0 +1,246 @@
+{
+ "answerable": [
+  {
+   "id": "K01",
+   "type": "K",
+   "q": "What shoreline forecast error does the coastal sensor project promise to stay under?",
+   "must": [
+    "0.3 meters"
+   ]
+  },
+  {
+   "id": "K02",
+   "type": "K",
+   "q": "What minimum share of time must each sensor node send valid data?",
+   "must": [
+    "95%"
+   ]
+  },
+  {
+   "id": "K03",
+   "type": "K",
+   "q": "How fast must sensor readings reach the dashboard?",
+   "must": [
+    "under 2 hours"
+   ]
+  },
+  {
+   "id": "K04",
+   "type": "K",
+   "q": "How quickly will an erosion report be delivered compared with the usual industry wait?",
+   "must": [
+    "72 hours",
+    "90-day"
+   ]
+  },
+  {
+   "id": "K05",
+   "type": "K",
+   "q": "Who sets up the secure government cloud environment in the project schedule?",
+   "must": [
+    "Sarah Nguyen"
+   ]
+  },
+  {
+   "id": "K06",
+   "type": "K",
+   "q": "Which installation happens in month 11 of the coastal project?",
+   "must": [
+    "Florida Panhandle"
+   ]
+  },
+  {
+   "id": "K07",
+   "type": "K",
+   "q": "Which engineering society's journals will receive the project's manuscripts?",
+   "must": [
+    "ASCE"
+   ]
+  },
+  {
+   "id": "K08",
+   "type": "K",
+   "q": "In which months are the quarterly progress reports due?",
+   "must": [
+    "Months 3, 6, 9, 12, 15"
+   ]
+  },
+  {
+   "id": "K09",
+   "type": "K",
+   "q": "What happens in month 17 of the coastal project schedule?",
+   "must": [
+    "CEMPS live demonstration"
+   ]
+  },
+  {
+   "id": "K10",
+   "type": "K",
+   "q": "How many videos should the darts channel run as a proper experiment before judging the niche?",
+   "must": [
+    "30-video"
+   ]
+  },
+  {
+   "id": "K11",
+   "type": "K",
+   "q": "What is the example hook about a single throw and prize money?",
+   "must": [
+    "ONE DART. $50,000."
+   ]
+  },
+  {
+   "id": "K12",
+   "type": "K",
+   "q": "How many videos of the insane-moment type does the darts experiment include?",
+   "must": [
+    "6 insane-moment"
+   ]
+  },
+  {
+   "id": "K13",
+   "type": "K",
+   "q": "How long should each photo clip last in the senior citizens day template?",
+   "must": [
+    "1.5 seconds"
+   ]
+  },
+  {
+   "id": "K14",
+   "type": "K",
+   "q": "What gold colour code is used for the August 21 text?",
+   "must": [
+    "#FFD700"
+   ]
+  },
+  {
+   "id": "K15",
+   "type": "K",
+   "q": "To what exact length should the music be trimmed in the senior citizens template?",
+   "must": [
+    "exactly 12 seconds"
+   ]
+  },
+  {
+   "id": "K16",
+   "type": "K",
+   "q": "Which switch must be turned on before exporting so the project is saved as a template?",
+   "must": [
+    "Export Template"
+   ]
+  },
+  {
+   "id": "K17",
+   "type": "K",
+   "q": "What flat payout does the premium managed hosting affiliate program give per sign-up?",
+   "must": [
+    "$150"
+   ]
+  },
+  {
+   "id": "K18",
+   "type": "K",
+   "q": "What recurring commission does the CRM platform affiliate program offer?",
+   "must": [
+    "30%"
+   ]
+  },
+  {
+   "id": "K19",
+   "type": "K",
+   "q": "What recurring commission range is typical for niche business software?",
+   "must": [
+    "20%\u201340%"
+   ]
+  },
+  {
+   "id": "K20",
+   "type": "K",
+   "q": "What does a professional laser cutter cost in the affiliate note?",
+   "must": [
+    "$3,000 to $5,000"
+   ]
+  },
+  {
+   "id": "K21",
+   "type": "K",
+   "q": "How many real estate fraud complaints did the FBI log in 2025?",
+   "must": [
+    "12,368"
+   ]
+  },
+  {
+   "id": "K22",
+   "type": "K",
+   "q": "Which five buyer problems does the note recommend starting with?",
+   "must": [
+    "#1, #2, #3, #7, and #6"
+   ]
+  },
+  {
+   "id": "K23",
+   "type": "K",
+   "q": "What share of surveyed homeowners were dropped by their insurers since 2024?",
+   "must": [
+    "23%"
+   ]
+  },
+  {
+   "id": "K24",
+   "type": "K",
+   "q": "What share of Airbnb markets are affected by short-term rental rules?",
+   "must": [
+    "80%"
+   ]
+  },
+  {
+   "id": "K25",
+   "type": "K",
+   "q": "Who is listed as founder of the AI newsroom platform HeadlinesForge?",
+   "must": [
+    "Dominik Czarnota"
+   ]
+  },
+  {
+   "id": "K26",
+   "type": "K",
+   "q": "How long does the newsroom platform claim it takes from lead to fact-checked draft?",
+   "must": [
+    "5 minutes"
+   ]
+  },
+  {
+   "id": "K27",
+   "type": "K",
+   "q": "How many stages are in the newsroom platform's core workflow?",
+   "must": [
+    "five stages"
+   ]
+  },
+  {
+   "id": "K28",
+   "type": "K",
+   "q": "What is the identifier of the notebook about core architecture papers?",
+   "must": [
+    "65be40ec"
+   ]
+  },
+  {
+   "id": "K29",
+   "type": "K",
+   "q": "Which notebook holds the most sources, 76?",
+   "must": [
+    "Modern Darting Lifestyle"
+   ]
+  },
+  {
+   "id": "K30",
+   "type": "K",
+   "q": "Which notebook covers wood and composite bicycle frames?",
+   "must": [
+    "Wood and Composite"
+   ]
+  }
+ ],
+ "unanswerable": []
+}
