@@ -82,13 +82,14 @@ def _blob_to_emb(blob: bytes):
     return np.frombuffer(blob, dtype=np.float32)
 
 
-# Ranking weights. Tuned on one question set (tests/bench_v2_questions.json) and validated
-# on three others it never saw; see docs/architecture.md. Semantic is down-weighted because the
+# Ranking weights. Tuned on 128 local questions in 5 sets (tests/*.json), so scores are
+# in-sample; see docs/architecture.md. A first version (k=60, x2 boost) overfit fact-heavy
+# questions and dropped to 83% on a fresh set. Semantic is down-weighted because the
 # 8M-parameter static model is weaker than BM25 on exact terms; fact notes are the curated tier.
-RRF_K = 60
+RRF_K = 10
 W_BM25 = 1.0
-W_SEMANTIC = 0.5
-FACT_BOOST = 2.0
+W_SEMANTIC = 0.75
+FACT_BOOST = 1.5
 CANDIDATE_MULT = 6   # fuse the top (top*6) of each list, not just top*2
 
 

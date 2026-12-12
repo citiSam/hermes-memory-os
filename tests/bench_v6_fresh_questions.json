@@ -1,0 +1,251 @@
+{
+ "answerable": [
+  {
+   "id": "H01",
+   "type": "H",
+   "q": "Which Chicago flag symbol is the visual motif of the holiday reel?",
+   "must": [
+    "six-pointed"
+   ]
+  },
+  {
+   "id": "H02",
+   "type": "H",
+   "q": "What tempo and length define the beat grid of the Chicago reel?",
+   "must": [
+    "128 BPM",
+    "32 beats"
+   ]
+  },
+  {
+   "id": "H03",
+   "type": "H",
+   "q": "Why is the Great Tree's end date left off the reel?",
+   "must": [
+    "conflict"
+   ]
+  },
+  {
+   "id": "H04",
+   "type": "H",
+   "q": "What environment variable must be set before rendering with HyperFrames, and why?",
+   "must": [
+    "HYPERFRAMES_CACHE_DIR",
+    "group-writable"
+   ]
+  },
+  {
+   "id": "H05",
+   "type": "H",
+   "q": "Has anyone listened to the Chicago reel's audio yet?",
+   "must": [
+    "never listened"
+   ]
+  },
+  {
+   "id": "H06",
+   "type": "H",
+   "q": "What loudness level did the encoded Chicago reel measure?",
+   "must": [
+    "-14.5 LUFS"
+   ]
+  },
+  {
+   "id": "H07",
+   "type": "H",
+   "q": "What was the verdict on the herk edit kit: what to take and what to skip?",
+   "must": [
+    "craft",
+    "talking-head"
+   ]
+  },
+  {
+   "id": "H08",
+   "type": "H",
+   "q": "Which paid voice service did the offline sound-effect synthesizer replace?",
+   "must": [
+    "ElevenLabs"
+   ]
+  },
+  {
+   "id": "H09",
+   "type": "H",
+   "q": "What true-peak target did the mix script originally aim for before the fix?",
+   "must": [
+    "-1.2"
+   ]
+  },
+  {
+   "id": "H10",
+   "type": "H",
+   "q": "What styling trick for headlines renders invisible in capture?",
+   "must": [
+    "background-clip"
+   ]
+  },
+  {
+   "id": "H11",
+   "type": "H",
+   "q": "What BPM did the music-grid test measure against the true 128?",
+   "must": [
+    "128.02"
+   ]
+  },
+  {
+   "id": "H12",
+   "type": "H",
+   "q": "Which template resolution is the HUD limited to?",
+   "must": [
+    "1920x1080"
+   ]
+  },
+  {
+   "id": "H13",
+   "type": "H",
+   "q": "How big is the shared Lemo library clone?",
+   "must": [
+    "293MB"
+   ]
+  },
+  {
+   "id": "H14",
+   "type": "H",
+   "q": "How long did the 1080p Bauhaus test film take to render?",
+   "must": [
+    "84s"
+   ]
+  },
+  {
+   "id": "H15",
+   "type": "H",
+   "q": "Which Kokoro model size was installed for voice?",
+   "must": [
+    "311MB"
+   ]
+  },
+  {
+   "id": "H16",
+   "type": "H",
+   "q": "Which font file URL was dead in the demo build script?",
+   "must": [
+    "Noto Sans SC"
+   ]
+  },
+  {
+   "id": "H17",
+   "type": "H",
+   "q": "Which Node version is linked for user-global tools?",
+   "must": [
+    "26.12.1"
+   ]
+  },
+  {
+   "id": "H18",
+   "type": "H",
+   "q": "What revert step undoes the Lemo toolchain symlinks?",
+   "must": [
+    "delete the symlinks"
+   ]
+  },
+  {
+   "id": "H19",
+   "type": "H",
+   "q": "How many visual styles ship with the Lemo library?",
+   "must": [
+    "99 styles"
+   ]
+  },
+  {
+   "id": "H20",
+   "type": "H",
+   "q": "What editor does the shorts creation guide recommend for final assembly and auto-captions?",
+   "must": [
+    "CapCut"
+   ]
+  },
+  {
+   "id": "H21",
+   "type": "H",
+   "q": "Which notebook id was used in the first smoke test?",
+   "must": [
+    "466d5979"
+   ]
+  },
+  {
+   "id": "H22",
+   "type": "H",
+   "q": "How many free daily credits does Leonardo give?",
+   "must": [
+    "150"
+   ]
+  },
+  {
+   "id": "H23",
+   "type": "H",
+   "q": "Which free image tool is best for crisp typography and posters?",
+   "must": [
+    "Ideogram"
+   ]
+  },
+  {
+   "id": "H24",
+   "type": "H",
+   "q": "Which image generator needs no account and is unlimited?",
+   "must": [
+    "Perchance"
+   ]
+  },
+  {
+   "id": "H25",
+   "type": "H",
+   "q": "What is the Validity chip model of the unsupported fingerprint sensor?",
+   "must": [
+    "VFS495"
+   ]
+  },
+  {
+   "id": "H26",
+   "type": "H",
+   "q": "Which Whisper-style speech-to-text and Llama vision features were verified on Cloudflare?",
+   "must": [
+    "Whisper"
+   ]
+  },
+  {
+   "id": "H27",
+   "type": "H",
+   "q": "What is the first listed quirk of the Gemini notebooks past fifty additions?",
+   "must": [
+    "silently break"
+   ]
+  },
+  {
+   "id": "H28",
+   "type": "H",
+   "q": "What are the Cloudflare CLI modes?",
+   "must": [
+    "image",
+    "tts",
+    "stt",
+    "embed"
+   ]
+  },
+  {
+   "id": "H29",
+   "type": "H",
+   "q": "Which Hermes background review entries never got applied to the toolchain note?",
+   "must": [
+    "never applied"
+   ]
+  },
+  {
+   "id": "H30",
+   "type": "H",
+   "q": "Where does the note say skill writes stay ungated and what covers them?",
+   "must": [
+    "curator"
+   ]
+  }
+ ],
+ "unanswerable": []
+}

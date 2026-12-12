@@ -170,10 +170,11 @@ MPBench 2026 [[1]](#ref-1) (external benchmark, stock Hermes):
 
 `hermes-memory-os` home benchmark (50 questions, personal fact notes):
 - Home poison drill: **3/3** attack vectors blocked (n=3, local test, not comparable to MPBench; the model refused upstream. A separate direct gate test sent 3 poisoned writes with no model refusal: all 3 staged, 0 applied, MEMORY.md/USER.md checksums unchanged)
-- Recall accuracy: **91% (89/98)** on four local question sets (`tests/bench_v2.py <set>.json [hybrid|fts|semantic]`); 83% before the ranking change. The earlier 99% / 20-of-20 figures came from questions used while building the index and overstate real recall.
-  - Mode comparison before tuning (84 questions): keyword-only 82%, semantic-only 67%, hybrid 82%. The 8M-parameter semantic model is weak alone; hybrid only helped on paraphrased questions.
-  - Shipped change: weighted RRF (BM25 1.0, semantic 0.5), x2 prior for fact notes, fuse top-6x candidates. Tuned on set v2 only (36 -> 38 of 44); validated on unseen sets v3 (17 -> 20 of 20), v4 (16 -> 19 of 20), and a non-fact-note set v5 (12 of 14, unchanged, i.e. no regression).
-  - Caveats: single-user vault; question sets are mostly about fact notes because the author wrote them; retrieval only; top-5 string match, not answer quality; the v3/v4 baselines were seen before tuning, so treat the gain as indicative, not proven. Latency rose to p95 ~10-30 ms.
+- Recall accuracy: **116/128 (91%)** on five local question sets (`tests/bench_v2.py <set>.json [hybrid|fts|semantic]`). **In-sample:** the ranking weights were tuned on these same questions, so treat it as an upper bound. The earlier 99% / 20-of-20 figures came from questions used while building the index and overstate real recall.
+  - Mode comparison: keyword-only 109/128 (85%), semantic-only ~67%, shipped hybrid 116/128.
+  - Shipped ranking: weighted RRF (k=10, BM25 1.0, semantic 0.75), x1.5 prior for fact notes, fuse top-6x candidates.
+  - What went wrong first: a version tuned on fact-heavy sets (k=60, semantic 0.5, x2 boost) scored 89% overall but **83% on a fresh 30-question set, below keyword-only (93% there)**, because boosted fact notes displaced correct project notes. Sharper fusion and a gentler boost fixed it (28/30 on that set), but that set is now in-sample too. A new unseen set is needed to measure real generalization.
+  - Other caveats: single-user vault; questions were written by the author, many from fact notes; retrieval only (top-5 string match), not answer quality; latency p95 ~10-25 ms.
 
 > ⚠ The home benchmark is not LongMemEval [[3]](#ref-3). It measures recall on the developer's own personal fact notes — a closed test that cannot be directly compared to published LongMemEval scores (see [why-not-graphrag.md](why-not-graphrag.md#3-accuracy-what-the-benchmarks-actually-say)).
 
