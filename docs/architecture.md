@@ -170,7 +170,7 @@ MPBench 2026 [[1]](#ref-1) (external benchmark, stock Hermes):
 
 `hermes-memory-os` home benchmark (50 questions, personal fact notes):
 - Home poison drill: **3/3** attack vectors blocked (n=3, local test, not comparable to MPBench; the model refused upstream. A separate direct gate test sent 3 poisoned writes with no model refusal: all 3 staged, 0 applied, MEMORY.md/USER.md checksums unchanged)
-- Recall accuracy: **99%** (49.5/50 questions)
+- Recall accuracy: **75-77%** on a held-out 44-question retrieval test (`tests/bench_v2.py`). The earlier 99% / 20-of-20 figures came from questions used while building the index and overstate real recall.
 
 > ⚠ The home benchmark is not LongMemEval [[3]](#ref-3). It measures recall on the developer's own personal fact notes — a closed test that cannot be directly compared to published LongMemEval scores (see [why-not-graphrag.md](why-not-graphrag.md#3-accuracy-what-the-benchmarks-actually-say)).
 

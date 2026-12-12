@@ -4,7 +4,7 @@
 ![License MIT](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows%20WSL2-lightgrey)
 ![Home poison drill](https://img.shields.io/badge/home%20poison%20drill-3%2F3%20blocked-brightgreen)
-![Home Benchmark](https://img.shields.io/badge/home%20benchmark-99%25%20recall-brightgreen)
+![Held-out retrieval](https://img.shields.io/badge/held--out%20retrieval-77%25%20(44%20q)-yellow)
 ![CI](https://github.com/citiSam/hermes-memory-os/actions/workflows/ci.yml/badge.svg)
 
 ---
