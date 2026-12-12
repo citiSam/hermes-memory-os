@@ -1,0 +1,118 @@
+{
+ "answerable": [
+  {
+   "id": "G01",
+   "type": "G",
+   "q": "How long should the closing call-to-action text stay on screen in the before/after cleaning video?",
+   "must": [
+    "3 seconds"
+   ]
+  },
+  {
+   "id": "G02",
+   "type": "G",
+   "q": "Which button flow must be used to publish a CapCut project as a template rather than plain export?",
+   "must": [
+    "Post"
+   ]
+  },
+  {
+   "id": "G03",
+   "type": "G",
+   "q": "What aspect ratio is the square variant of the cleaning template?",
+   "must": [
+    "1:1"
+   ]
+  },
+  {
+   "id": "G04",
+   "type": "G",
+   "q": "What is the monthly free allowance of the SerpAPI account?",
+   "must": [
+    "250"
+   ]
+  },
+  {
+   "id": "G05",
+   "type": "G",
+   "q": "When does the SerpAPI quota reset?",
+   "must": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "G06",
+   "type": "G",
+   "q": "Which web-scraping endpoint version replaced the removed one that returns 410?",
+   "must": [
+    "/v2/scrape"
+   ]
+  },
+  {
+   "id": "G07",
+   "type": "G",
+   "q": "Which SEO API returned 404 on every endpoint?",
+   "must": [
+    "Ahrefs"
+   ]
+  },
+  {
+   "id": "G08",
+   "type": "G",
+   "q": "How many API keys were extracted from the WhatsApp exports during the audit?",
+   "must": [
+    "48"
+   ]
+  },
+  {
+   "id": "G09",
+   "type": "G",
+   "q": "How many of those keys were wired into the Hermes environment file?",
+   "must": [
+    "22"
+   ]
+  },
+  {
+   "id": "G10",
+   "type": "G",
+   "q": "What could the YouTube channel plan not access for the darts channel?",
+   "must": [
+    "Analytics"
+   ]
+  },
+  {
+   "id": "G11",
+   "type": "G",
+   "q": "Which default image generation provider is now set after enabling the Cloudflare plugin?",
+   "must": [
+    "cloudflare"
+   ]
+  },
+  {
+   "id": "G12",
+   "type": "G",
+   "q": "How big was the first index built for the vault search, in chunks and files?",
+   "must": [
+    "260",
+    "75"
+   ]
+  },
+  {
+   "id": "G13",
+   "type": "G",
+   "q": "What was the default Hermes model set to after the selector fix?",
+   "must": [
+    "openrouter/free"
+   ]
+  },
+  {
+   "id": "G14",
+   "type": "G",
+   "q": "Why was Groq removed from the fallback chain?",
+   "must": [
+    "8K"
+   ]
+  }
+ ],
+ "unanswerable": []
+}

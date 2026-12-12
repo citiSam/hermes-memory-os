@@ -62,7 +62,7 @@ This project addresses it with:
 
 ## Benchmarks
 
-- Held-out retrieval benchmark (tests/bench_v2.py, 44 questions, top-5 contains answer text): 75-77%. An earlier 20-query tuned benchmark scored 100% and overstates real recall.
+- Retrieval benchmark (tests/bench_v2.py, 98 local questions in 4 sets, top-5 must contain the answer text): 91% with the shipped ranking; 83% before the ranking change. Weights were tuned on one set and validated on the others. Single-user vault, retrieval only, not comparable to LongMemEval. An earlier 20-query benchmark scored 100% and overstates real recall.
 - FTS5-only query latency: p95 1.7ms on 280 chunks
 - Hybrid (FTS5+semantic) query latency: p95 8.0ms
 - Note: home benchmark ≠ LongMemEval — see REFERENCES.md note [14] for comparability warning

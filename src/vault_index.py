@@ -82,19 +82,29 @@ def _blob_to_emb(blob: bytes):
     return np.frombuffer(blob, dtype=np.float32)
 
 
-def _rrf_fuse(bm25: list[dict], sem: list[dict], k: int = 60) -> list[dict]:
-    """Reciprocal Rank Fusion of two ranked lists (standard k=60)."""
+# Ranking weights. Tuned on one question set (tests/bench_v2_questions.json) and validated
+# on three others it never saw; see docs/architecture.md. Semantic is down-weighted because the
+# 8M-parameter static model is weaker than BM25 on exact terms; fact notes are the curated tier.
+RRF_K = 60
+W_BM25 = 1.0
+W_SEMANTIC = 0.5
+FACT_BOOST = 2.0
+CANDIDATE_MULT = 6   # fuse the top (top*6) of each list, not just top*2
+
+
+def _rrf_fuse(bm25: list[dict], sem: list[dict], k: int = RRF_K) -> list[dict]:
+    """Weighted Reciprocal Rank Fusion with a prior for curated fact notes."""
     scores: dict[str, float] = {}
     seen:   dict[str, dict]  = {}
-    for rank, r in enumerate(bm25, 1):
-        key = r["path"] + "\x00" + r["heading"]
-        scores[key] = scores.get(key, 0.0) + 1.0 / (k + rank)
-        seen[key] = r
-    for rank, r in enumerate(sem, 1):
-        key = r["path"] + "\x00" + r["heading"]
-        scores[key] = scores.get(key, 0.0) + 1.0 / (k + rank)
-        seen.setdefault(key, r)
-    return [seen[k] for k, _ in sorted(scores.items(), key=lambda x: -x[1])]
+    for lst, w in ((bm25, W_BM25), (sem, W_SEMANTIC)):
+        for rank, r in enumerate(lst, 1):
+            key = r["path"] + "\x00" + r["heading"]
+            scores[key] = scores.get(key, 0.0) + w / (k + rank)
+            seen.setdefault(key, r)
+    for key, r in seen.items():
+        if r.get("note_type") == "fact":
+            scores[key] *= FACT_BOOST
+    return [seen[k_] for k_, _ in sorted(scores.items(), key=lambda x: -x[1])]
 
 
 def cosine_search(query: str, top: int = 10,
@@ -363,8 +373,8 @@ def timed_search(query: str, top: int = 5,
     elif mode == "fts":
         results = search(query, top=top, note_type=note_type)
     else:  # hybrid (default) — RRF fusion; falls back to FTS5 if no embeddings
-        bm25 = search(query, top=top * 2, note_type=note_type)
-        sem  = cosine_search(query, top=top * 2, note_type=note_type)
+        bm25 = search(query, top=top * CANDIDATE_MULT, note_type=note_type)
+        sem  = cosine_search(query, top=top * CANDIDATE_MULT, note_type=note_type)
         results = _rrf_fuse(bm25, sem)[:top] if sem else bm25[:top]
     ms = (time.perf_counter() - t0) * 1000
     return results, ms

@@ -55,9 +55,9 @@ The standard benchmark for agent memory is **LongMemEval** [[3]](#ref-3) (Wu et 
 | Zep / Graphiti | 71.2% | GPT-4o | arXiv:2501.13956 [[5]](#ref-5) |
 | Mem0 | 49.0% | GPT-4o | arXiv:2603.04814 (independent) [[4]](#ref-4) |
 | Full-context baseline | 60.2% | GPT-4o | arXiv:2501.13956 [[5]](#ref-5) |
-| **hermes-memory-os** | **not measured on LongMemEval** | — | Home benchmark only (75-77% on a held-out 44-question retrieval test) |
+| **hermes-memory-os** | **not measured on LongMemEval** | — | Home benchmark only (91% on a 98-question local retrieval test) |
 
-**hermes-memory-os has not been run on LongMemEval.** The README reports 75-77% on a held-out 44-question retrieval test on the developer's own vault (an earlier 99% figure came from questions used while building the system and was overstated). It is a closed test of personal fact notes, not a published benchmark. This is an honest limitation.
+**hermes-memory-os has not been run on LongMemEval.** The README reports 91% on a 98-question local retrieval test on the developer's own vault (an earlier 99% figure came from questions used while building the system and was overstated). It is a closed test of personal fact notes, not a published benchmark. This is an honest limitation.
 
 **Key finding from the published numbers:** Graph-based systems (Zep, GraphRAG) are not automatically more accurate than hybrid FTS5+semantic on personal memory tasks. Zep at 71.2% is 24 points below Hindsight at 94.6% and further below OMEGA at 95.4% — and both top systems use hybrid retrieval (vector + BM25 + reranking), not pure graph traversal. The lesson: hybrid retrieval outperforms single-strategy retrieval, regardless of whether that single strategy is a graph, a vector store, or BM25 alone.
 

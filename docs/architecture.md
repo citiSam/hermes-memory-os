@@ -170,7 +170,10 @@ MPBench 2026 [[1]](#ref-1) (external benchmark, stock Hermes):
 
 `hermes-memory-os` home benchmark (50 questions, personal fact notes):
 - Home poison drill: **3/3** attack vectors blocked (n=3, local test, not comparable to MPBench; the model refused upstream. A separate direct gate test sent 3 poisoned writes with no model refusal: all 3 staged, 0 applied, MEMORY.md/USER.md checksums unchanged)
-- Recall accuracy: **75-77%** on a held-out 44-question retrieval test (`tests/bench_v2.py`). The earlier 99% / 20-of-20 figures came from questions used while building the index and overstate real recall.
+- Recall accuracy: **91% (89/98)** on four local question sets (`tests/bench_v2.py <set>.json [hybrid|fts|semantic]`); 83% before the ranking change. The earlier 99% / 20-of-20 figures came from questions used while building the index and overstate real recall.
+  - Mode comparison before tuning (84 questions): keyword-only 82%, semantic-only 67%, hybrid 82%. The 8M-parameter semantic model is weak alone; hybrid only helped on paraphrased questions.
+  - Shipped change: weighted RRF (BM25 1.0, semantic 0.5), x2 prior for fact notes, fuse top-6x candidates. Tuned on set v2 only (36 -> 38 of 44); validated on unseen sets v3 (17 -> 20 of 20), v4 (16 -> 19 of 20), and a non-fact-note set v5 (12 of 14, unchanged, i.e. no regression).
+  - Caveats: single-user vault; question sets are mostly about fact notes because the author wrote them; retrieval only; top-5 string match, not answer quality; the v3/v4 baselines were seen before tuning, so treat the gain as indicative, not proven. Latency rose to p95 ~10-30 ms.
 
 > ⚠ The home benchmark is not LongMemEval [[3]](#ref-3). It measures recall on the developer's own personal fact notes — a closed test that cannot be directly compared to published LongMemEval scores (see [why-not-graphrag.md](why-not-graphrag.md#3-accuracy-what-the-benchmarks-actually-say)).
 

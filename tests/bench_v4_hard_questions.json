@@ -1,0 +1,165 @@
+{
+ "answerable": [
+  {
+   "id": "F01",
+   "type": "F",
+   "q": "Which wording did the user use to describe the voice he turned down?",
+   "must": [
+    "robotic"
+   ]
+  },
+  {
+   "id": "F02",
+   "type": "F",
+   "q": "What became of the older note that said the lid triggers hibernation?",
+   "must": [
+    "superseded"
+   ]
+  },
+  {
+   "id": "F03",
+   "type": "F",
+   "q": "What must wrap the vector-drawing program so it doesn't crash without a screen?",
+   "must": [
+    "xvfb"
+   ]
+  },
+  {
+   "id": "F04",
+   "type": "F",
+   "q": "Why does the agent avoid swapping out the system's developer tools with distro packages?",
+   "must": [
+    "apt-replace"
+   ]
+  },
+  {
+   "id": "F05",
+   "type": "F",
+   "q": "Which web-search services have working keys?",
+   "must": [
+    "Tavily"
+   ]
+  },
+  {
+   "id": "F06",
+   "type": "F",
+   "q": "Which version of the Firecrawl interface should be called?",
+   "must": [
+    "v2"
+   ]
+  },
+  {
+   "id": "F07",
+   "type": "F",
+   "q": "Which AI vendors have valid credentials but no funds?",
+   "must": [
+    "$0 balance"
+   ]
+  },
+  {
+   "id": "F08",
+   "type": "F",
+   "q": "What does the hardware note say to avoid for knowledge-graph style retrieval?",
+   "must": [
+    "GraphRAG"
+   ]
+  },
+  {
+   "id": "F09",
+   "type": "F",
+   "q": "Why are most local model builds slow on this processor?",
+   "must": [
+    "sse4_2"
+   ]
+  },
+  {
+   "id": "F10",
+   "type": "F",
+   "q": "Where should databases live and why not on the Windows-formatted drive?",
+   "must": [
+    "locking"
+   ]
+  },
+  {
+   "id": "F11",
+   "type": "F",
+   "q": "What should the agent do before recommending any new software?",
+   "must": [
+    "check installed software"
+   ]
+  },
+  {
+   "id": "F12",
+   "type": "F",
+   "q": "Which editing tool does the user want the agent to operate for his cuts?",
+   "must": [
+    "Concat"
+   ]
+  },
+  {
+   "id": "F13",
+   "type": "F",
+   "q": "When should the agent switch from the cheap default model to the expensive one?",
+   "must": [
+    "Claude only when"
+   ]
+  },
+  {
+   "id": "F14",
+   "type": "F",
+   "q": "Why shouldn't a notebook get more than about fifty sources?",
+   "must": [
+    "silently break"
+   ]
+  },
+  {
+   "id": "F15",
+   "type": "F",
+   "q": "Which drive letter holds the notes vault?",
+   "must": [
+    "G drive"
+   ]
+  },
+  {
+   "id": "F16",
+   "type": "F",
+   "q": "Which browser does the user personally use, separate from the agent?",
+   "must": [
+    "desktop Chrome"
+   ]
+  },
+  {
+   "id": "F17",
+   "type": "F",
+   "q": "What caused the stale-note problem with the browser executable?",
+   "must": [
+    "Chromium"
+   ]
+  },
+  {
+   "id": "F18",
+   "type": "F",
+   "q": "What approval does the agent need from the user for every remembered fact?",
+   "must": [
+    "approves"
+   ]
+  },
+  {
+   "id": "F19",
+   "type": "F",
+   "q": "Which hardware component is unsupported by the fingerprint daemon?",
+   "must": [
+    "VFS495"
+   ]
+  },
+  {
+   "id": "F20",
+   "type": "F",
+   "q": "Which tool replaced the old downloader that caused HTTP errors?",
+   "must": [
+    "yt-dlp"
+   ]
+  }
+ ],
+ "unanswerable": []
+}

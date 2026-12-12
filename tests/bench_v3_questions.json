@@ -1,0 +1,167 @@
+{
+ "answerable": [
+  {
+   "id": "E01",
+   "type": "E",
+   "q": "How large is the Python environment for the video-analysis tool?",
+   "must": [
+    "404 MB"
+   ]
+  },
+  {
+   "id": "E02",
+   "type": "E",
+   "q": "Which library turns images into vector paths for the cartoon rig?",
+   "must": [
+    "vtracer"
+   ]
+  },
+  {
+   "id": "E03",
+   "type": "E",
+   "q": "How many of the Cloudflare catalog models were smoke-tested successfully?",
+   "must": [
+    "43/52"
+   ]
+  },
+  {
+   "id": "E04",
+   "type": "E",
+   "q": "Which Cloudflare text-to-speech model is dead and returns a Gone error?",
+   "must": [
+    "MeloTTS"
+   ]
+  },
+  {
+   "id": "E05",
+   "type": "E",
+   "q": "What is the request-per-minute limit on the Groq keys?",
+   "must": [
+    "1000 RPM"
+   ]
+  },
+  {
+   "id": "E06",
+   "type": "E",
+   "q": "Which Cloud project number belongs to the irsa account?",
+   "must": [
+    "811631485801"
+   ]
+  },
+  {
+   "id": "E07",
+   "type": "E",
+   "q": "What small local language models are installed for offline use?",
+   "must": [
+    "qwen2.5 3b"
+   ]
+  },
+  {
+   "id": "E08",
+   "type": "E",
+   "q": "How full is the system disk that holds Hermes data?",
+   "must": [
+    "68%"
+   ]
+  },
+  {
+   "id": "E09",
+   "type": "E",
+   "q": "What went wrong when the local browser refused to launch?",
+   "must": [
+    "not responding"
+   ]
+  },
+  {
+   "id": "E10",
+   "type": "E",
+   "q": "What launcher runs the Inkscape MCP server?",
+   "must": [
+    "uvx"
+   ]
+  },
+  {
+   "id": "E11",
+   "type": "E",
+   "q": "Which environment variable points the Inkscape MCP to its wrapper binary?",
+   "must": [
+    "INKSCAPE_BIN"
+   ]
+  },
+  {
+   "id": "E12",
+   "type": "E",
+   "q": "When does the weekly notebook refresh run?",
+   "must": [
+    "Monday"
+   ]
+  },
+  {
+   "id": "E13",
+   "type": "E",
+   "q": "How many tools does Google's official notebook MCP expose?",
+   "must": [
+    "7 tools"
+   ]
+  },
+  {
+   "id": "E14",
+   "type": "E",
+   "q": "How many shots and how long is the approved Texas short plan?",
+   "must": [
+    "10 shots",
+    "53 s"
+   ]
+  },
+  {
+   "id": "E15",
+   "type": "E",
+   "q": "What colour-processing step should come before vectorizing the cartoon art?",
+   "must": [
+    "k-means"
+   ]
+  },
+  {
+   "id": "E16",
+   "type": "E",
+   "q": "Which two film test folders exist besides the Lemo library?",
+   "must": [
+    "lemo-test-bauhaus",
+    "wolverhampton-darts-review"
+   ]
+  },
+  {
+   "id": "E17",
+   "type": "E",
+   "q": "What is the fingerprint reader's USB ID?",
+   "must": [
+    "138a:003f"
+   ]
+  },
+  {
+   "id": "E18",
+   "type": "E",
+   "q": "How much of the vault drive is used?",
+   "must": [
+    "13%"
+   ]
+  },
+  {
+   "id": "E19",
+   "type": "E",
+   "q": "What language is rea-video set to?",
+   "must": [
+    "lang=en"
+   ]
+  },
+  {
+   "id": "E20",
+   "type": "E",
+   "q": "Which Python package builds slide decks for the OpenMontage project?",
+   "must": [
+    "python-pptx"
+   ]
+  }
+ ],
+ "unanswerable": []
+}
